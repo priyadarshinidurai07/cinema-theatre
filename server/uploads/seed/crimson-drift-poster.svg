@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900">
+  <defs>
+    <linearGradient id="bg-crimson-drift" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#07080d"/>
+      <stop offset="50%" stop-color="#230b10"/>
+      <stop offset="100%" stop-color="#050508"/>
+    </linearGradient>
+    <radialGradient id="glow-crimson-drift" cx="50%" cy="38%" r="48%">
+      <stop offset="0%" stop-color="#ef4444" stop-opacity="0.55"/>
+      <stop offset="70%" stop-color="#ef4444" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fade-crimson-drift" x1="0%" y1="45%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#06070b" stop-opacity="0"/>
+      <stop offset="65%" stop-color="#06070b" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#06070b" stop-opacity="1"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="900" fill="url(#bg-crimson-drift)"/>
+  <rect width="600" height="900" fill="url(#glow-crimson-drift)"/>
+  <circle cx="300" cy="330" r="175" fill="none" stroke="#ef4444" stroke-opacity="0.35" stroke-width="2"/>
+  <circle cx="300" cy="330" r="130" fill="none" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1" stroke-dasharray="6 8"/>
+  <circle cx="300" cy="330" r="76" fill="#ef4444" fill-opacity="0.18"/>
+  <path d="M120 620 L300 220 L480 620 Z" fill="#ef4444" fill-opacity="0.08" stroke="#ef4444" stroke-opacity="0.25" stroke-width="1.5"/>
+  <rect width="600" height="900" fill="url(#fade-crimson-drift)"/>
+  <rect x="34" y="34" width="96" height="32" rx="16" fill="#000000" fill-opacity="0.65" stroke="#ef4444" stroke-opacity="0.6"/>
+  <text x="82" y="55" text-anchor="middle" fill="#f5c518" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">★ 8.2</text>
+  <text x="560" y="56" text-anchor="end" fill="#a1a1aa" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" letter-spacing="3">2026</text>
+  <text x="300" y="655" text-anchor="middle" fill="#ef4444" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" letter-spacing="5">SPEED HAS NO MERCY</text>
+  <text x="300" y="720" text-anchor="middle" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="44" font-weight="800" letter-spacing="1">CRIMSON</text>
+  <text x="300" y="770" text-anchor="middle" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="44" font-weight="800" letter-spacing="1">DRIFT</text>
+  <text x="300" y="830" text-anchor="middle" fill="#a1a1aa" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="500" letter-spacing="2">ACTION  •  THRILLER</text>
+  <rect x="240" y="858" width="120" height="3" rx="1.5" fill="#ef4444"/>
+</svg>

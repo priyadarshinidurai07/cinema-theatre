@@ -1,0 +1,92 @@
+-- CineMax Initial PostgreSQL / Supabase Schema
+
+CREATE TABLE IF NOT EXISTS users (
+  id SERIAL PRIMARY KEY,
+  name TEXT NOT NULL,
+  email TEXT NOT NULL UNIQUE,
+  password_hash TEXT NOT NULL,
+  role TEXT NOT NULL DEFAULT 'USER' CHECK (role IN ('USER', 'ADMIN')),
+  is_active BOOLEAN NOT NULL DEFAULT TRUE,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS movies (
+  id SERIAL PRIMARY KEY,
+  title TEXT NOT NULL,
+  synopsis TEXT NOT NULL,
+  genres JSONB NOT NULL DEFAULT '[]'::jsonb,
+  language TEXT NOT NULL,
+  runtime INTEGER NOT NULL,
+  rating DOUBLE PRECISION NOT NULL DEFAULT 8.0,
+  age_rating TEXT NOT NULL DEFAULT 'PG-13',
+  release_date TIMESTAMPTZ NOT NULL,
+  status TEXT NOT NULL DEFAULT 'NOW_SHOWING' CHECK (status IN ('NOW_SHOWING', 'COMING_SOON')),
+  "cast" JSONB NOT NULL DEFAULT '[]'::jsonb,
+  director TEXT NOT NULL DEFAULT 'Unknown',
+  poster_url TEXT NOT NULL,
+  backdrop_url TEXT NOT NULL,
+  trailer_url TEXT NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS screens (
+  id SERIAL PRIMARY KEY,
+  name TEXT NOT NULL UNIQUE,
+  screen_type TEXT NOT NULL DEFAULT 'STANDARD' CHECK (screen_type IN ('IMAX', 'STANDARD', 'VIP_RECLINER', 'DOLBY_ATMOS')),
+  rows INTEGER NOT NULL DEFAULT 10,
+  cols INTEGER NOT NULL DEFAULT 12,
+  vip_rows JSONB NOT NULL DEFAULT '["H","I","J"]'::jsonb,
+  base_price DOUBLE PRECISION NOT NULL DEFAULT 12.0,
+  vip_price DOUBLE PRECISION NOT NULL DEFAULT 18.0,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS showtimes (
+  id SERIAL PRIMARY KEY,
+  movie_id INTEGER NOT NULL REFERENCES movies(id) ON DELETE CASCADE,
+  screen_id INTEGER NOT NULL REFERENCES screens(id) ON DELETE CASCADE,
+  start_time TIMESTAMPTZ NOT NULL,
+  end_time TIMESTAMPTZ NOT NULL,
+  base_price DOUBLE PRECISION NOT NULL,
+  vip_price DOUBLE PRECISION NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS idx_showtimes_screen_start ON showtimes(screen_id, start_time);
+CREATE INDEX IF NOT EXISTS idx_showtimes_movie_start ON showtimes(movie_id, start_time);
+
+CREATE TABLE IF NOT EXISTS bookings (
+  id SERIAL PRIMARY KEY,
+  booking_ref TEXT NOT NULL UNIQUE,
+  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  showtime_id INTEGER NOT NULL REFERENCES showtimes(id) ON DELETE CASCADE,
+  seats JSONB NOT NULL DEFAULT '[]'::jsonb,
+  ticket_count INTEGER NOT NULL,
+  subtotal DOUBLE PRECISION NOT NULL,
+  service_fee DOUBLE PRECISION NOT NULL,
+  total_amount DOUBLE PRECISION NOT NULL,
+  status TEXT NOT NULL DEFAULT 'CONFIRMED' CHECK (status IN ('CONFIRMED', 'CANCELLED')),
+  payment_last4 TEXT NOT NULL DEFAULT '4242',
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS idx_bookings_user ON bookings(user_id);
+CREATE INDEX IF NOT EXISTS idx_bookings_showtime ON bookings(showtime_id);
+
+CREATE TABLE IF NOT EXISTS booked_seats (
+  id SERIAL PRIMARY KEY,
+  showtime_id INTEGER NOT NULL,
+  booking_id INTEGER NOT NULL REFERENCES bookings(id) ON DELETE CASCADE,
+  seat_label TEXT NOT NULL,
+  is_vip BOOLEAN NOT NULL DEFAULT FALSE,
+  price DOUBLE PRECISION NOT NULL,
+  UNIQUE (showtime_id, seat_label)
+);
+
+CREATE INDEX IF NOT EXISTS idx_booked_seats_showtime ON booked_seats(showtime_id);
+
